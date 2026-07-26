@@ -1,0 +1,369 @@
+{
+  "brand_name": {
+    "message": "NotebookLM Exporter",
+    "description": "Назва бренду"
+  },
+  "extName": {
+    "message": "NotebookLM Exporter",
+    "description": "Назва розширення"
+  },
+  "extDescription": {
+    "message": "Помічник NotebookLM для швидкого додавання, масового імпорту та плейлистів YouTube.",
+    "description": "Опис розширення"
+  },
+  "popup_currentPage": {
+    "message": "Поточна сторінка:",
+    "description": "Мітка поточної сторінки"
+  },
+  "popup_selectNotebook": {
+    "message": "Додати до нотатника:",
+    "description": "Мітка вибору нотатника"
+  },
+  "popup_addToNotebook": {
+    "message": "Додати до нотатника",
+    "description": "Текст кнопки додавання"
+  },
+  "popup_createNotebook": {
+    "message": "Створити новий нотатник",
+    "description": "Кнопка створення нотатника"
+  },
+  "popup_loading": {
+    "message": "Завантаження...",
+    "description": "Стан завантаження"
+  },
+  "popup_loadingNotebooks": {
+    "message": "Завантаження нотатників...",
+    "description": "Завантаження нотатників"
+  },
+  "popup_success": {
+    "message": "Успішно додано!",
+    "description": "Повідомлення про успіх"
+  },
+  "popup_error": {
+    "message": "Не вдалося додати. Спробуйте ще раз.",
+    "description": "Повідомлення про помилку"
+  },
+  "popup_loginRequired": {
+    "message": "Спочатку увійдіть у NotebookLM",
+    "description": "Повідомлення про необхідність входу"
+  },
+  "popup_noNotebooks": {
+    "message": "Нотатники не знайдено",
+    "description": "Повідомлення про відсутність нотатників"
+  },
+  "popup_openNotebook": {
+    "message": "Відкрити нотатник",
+    "description": "Кнопка відкриття нотатника"
+  },
+  "popup_cancel": {
+    "message": "Скасувати",
+    "description": "Кнопка скасування"
+  },
+  "popup_notebookName": {
+    "message": "Назва нотатника",
+    "description": "Placeholder назви нотатника"
+  },
+  "popup_extractingVideos": {
+    "message": "Витягування відео з",
+    "description": "Повідомлення про витягування відео"
+  },
+  "popup_addingVideos": {
+    "message": "Додавання відео до нотатника...",
+    "description": "Повідомлення про додавання відео"
+  },
+  "popup_noVideosFound": {
+    "message": "Відео не знайдено. Спробуйте прокрутити сторінку вниз, щоб завантажити відео, потім повторіть спробу.",
+    "description": "Повідомлення про відсутність відео"
+  },
+  "popup_videosAdded": {
+    "message": "відео додано!",
+    "description": "Повідомлення про додані відео"
+  },
+  "popup_addedTo": {
+    "message": "Додано до",
+    "description": "Префікс додавання"
+  },
+  "popup_playlist": {
+    "message": "Плейлист",
+    "description": "Мітка плейлиста"
+  },
+  "popup_clickToAddAll": {
+    "message": "Натисніть, щоб додати всі відео",
+    "description": "Підказка про додавання всіх"
+  },
+  "popup_channel": {
+    "message": "Канал",
+    "description": "Мітка каналу"
+  },
+  "bulk_title": {
+    "message": "Масовий імпорт",
+    "description": "Заголовок сторінки масового імпорту"
+  },
+  "bulk_description": {
+    "message": "Імпортуйте кілька посилань та вкладок у NotebookLM за секунди",
+    "description": "Опис масового імпорту"
+  },
+  "bulk_linksTab": {
+    "message": "Посилання",
+    "description": "Вкладка посилань"
+  },
+  "bulk_tabsTab": {
+    "message": "Вкладки браузера",
+    "description": "Вкладка браузерних вкладок"
+  },
+  "bulk_settingsTab": {
+    "message": "Налаштування",
+    "description": "Вкладка налаштувань"
+  },
+  "bulk_selectNotebook": {
+    "message": "Виберіть нотатник",
+    "description": "Заголовок вибору нотатника"
+  },
+  "bulk_pasteLinks": {
+    "message": "Вставте посилання",
+    "description": "Заголовок секції посилань"
+  },
+  "bulk_enterUrls": {
+    "message": "Введіть URL-адреси (по одній на рядок):",
+    "description": "Мітка поля введення URL"
+  },
+  "bulk_importLinks": {
+    "message": "Імпортувати посилання",
+    "description": "Кнопка імпорту посилань"
+  },
+  "bulk_selectTabs": {
+    "message": "Виберіть вкладки браузера",
+    "description": "Заголовок секції вкладок"
+  },
+  "bulk_selectAll": {
+    "message": "Вибрати все",
+    "description": "Чекбокс вибору всіх"
+  },
+  "bulk_importTabs": {
+    "message": "Імпортувати вибрані вкладки",
+    "description": "Кнопка імпорту вкладок"
+  },
+  "bulk_openNotebook": {
+    "message": "Відкрити нотатник",
+    "description": "Посилання на відкриття нотатника"
+  },
+  "bulk_createNewNotebook": {
+    "message": "Створити новий нотатник",
+    "description": "Кнопка створення нотатника"
+  },
+  "bulk_loadingTabs": {
+    "message": "Завантаження вкладок...",
+    "description": "Завантаження вкладок"
+  },
+  "bulk_noTabs": {
+    "message": "Вкладки не знайдено",
+    "description": "Вкладки не знайдено"
+  },
+  "bulk_failedToLoad": {
+    "message": "Не вдалося завантажити вкладки",
+    "description": "Помилка завантаження вкладок"
+  },
+  "settings_title": {
+    "message": "Налаштування",
+    "description": "Заголовок налаштувань"
+  },
+  "settings_language": {
+    "message": "Мова:",
+    "description": "Мітка вибору мови"
+  },
+  "settings_languageHint": {
+    "message": "Виберіть мову інтерфейсу",
+    "description": "Підказка вибору мови"
+  },
+  "settings_account": {
+    "message": "Обліковий запис Google:",
+    "description": "Мітка вибору облікового запису"
+  },
+  "settings_accountHint": {
+    "message": "Виберіть обліковий запис Google для NotebookLM",
+    "description": "Підказка вибору облікового запису"
+  },
+  "settings_autoOpen": {
+    "message": "Автоматично відкривати нотатник після додавання джерел",
+    "description": "Налаштування автовідкриття"
+  },
+  "settings_youtube": {
+    "message": "Налаштування YouTube",
+    "description": "Заголовок налаштувань YouTube"
+  },
+  "settings_youtubeHint": {
+    "message": "Для плейлистів і каналів YouTube використовуйте кнопки, що з'являються безпосередньо на сторінках YouTube. Розширення автоматично витягне URL-адреси відео через InnerTube API YouTube.",
+    "description": "Підказка налаштувань YouTube"
+  },
+  "settings_about": {
+    "message": "Про розширення",
+    "description": "Заголовок розділу"
+  },
+  "settings_aboutText": {
+    "message": "NotebookLM Exporter допомагає імпортувати відео YouTube, веб-сторінки та інший контент у NotebookLM.",
+    "description": "Текст про розширення"
+  },
+  "settings_openNotebookLM": {
+    "message": "Відкрити NotebookLM",
+    "description": "Кнопка відкриття NotebookLM"
+  },
+  "settings_accountChanged": {
+    "message": "Обліковий запис змінено. Нотатники перезавантажено.",
+    "description": "Повідомлення про зміну облікового запису"
+  },
+  "common_sources": {
+    "message": "джерел",
+    "description": "Мітка джерел"
+  },
+  "common_links": {
+    "message": "посилань",
+    "description": "Посилання множина"
+  },
+  "common_tabs": {
+    "message": "вкладок",
+    "description": "Вкладки множина"
+  },
+  "settings_enableBulkDelete": {
+    "message": "Увімкнути кнопку масового видалення в NotebookLM",
+    "description": "Налаштування масового видалення"
+  },
+  "settings_bulkDeleteHint": {
+    "message": "Показує кнопку видалення під час вибору кількох джерел у NotebookLM",
+    "description": "Підказка налаштування масового видалення"
+  },
+  "content_deleteSelected": {
+    "message": "Видалити вибране"
+  },
+  "content_deleteCount": {
+    "message": "Видалити ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "content_confirmDelete": {
+    "message": "Видалити джерел: $COUNT$? Цю дію не можна скасувати.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "content_deleting": {
+    "message": "Видалення..."
+  },
+  "content_reloadPage": {
+    "message": "Розширення було оновлено. Будь ласка, перезавантажте сторінку (F5)."
+  },
+  "content_noResponse": {
+    "message": "Немає відповіді від розширення. Перезавантажте сторінку (F5)."
+  },
+  "content_partialDelete": {
+    "message": "Видалено: $OK$, не вдалося: $FAIL$. Перезавантажте сторінку, щоб побачити актуальний стан.",
+    "placeholders": {
+      "ok": {
+        "content": "$1"
+      },
+      "fail": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_create": {
+    "message": "Створити"
+  },
+  "bulk_filterTabs": {
+    "message": "Фільтрувати вкладки..."
+  },
+  "popup_pageTab": {
+    "message": "Сторінка"
+  },
+  "popup_tabsTab": {
+    "message": "Вкладки"
+  },
+  "popup_bulkTab": {
+    "message": "Масово"
+  },
+  "popup_whereToAdd": {
+    "message": "Куди додати"
+  },
+  "popup_addTo": {
+    "message": "Додати до"
+  },
+  "popup_allNotebooks": {
+    "message": "Усі"
+  },
+  "popup_newNotebook": {
+    "message": "Новий"
+  },
+  "popup_searchNotebooks": {
+    "message": "Пошук нотатників…"
+  },
+  "popup_accountMenu": {
+    "message": "Акаунт і налаштування"
+  },
+  "popup_video": {
+    "message": "Відео"
+  },
+  "popup_adding": {
+    "message": "Додаємо…"
+  },
+  "bulk_pasteLinksPlaceholder": {
+    "message": "Вставте посилання — по одному в рядку"
+  },
+  "popup_switchAccount": {
+    "message": "Змінити акаунт"
+  },
+  "settings_theme": {
+    "message": "Тема"
+  },
+  "settings_dark": {
+    "message": "Темна"
+  },
+  "settings_light": {
+    "message": "Світла"
+  },
+  "settings_autoOpenShort": {
+    "message": "Відкривати нотатник"
+  },
+  "settings_enableBulkDeleteShort": {
+    "message": "Масове видалення"
+  },
+  "error_createFailed": {
+    "message": "Не вдалося створити нотатник. Якщо акаунт новий — відкрийте NotebookLM, прийміть умови використання і спробуйте ще раз."
+  },
+  "error_network": {
+    "message": "Помилка з’єднання з NotebookLM. Спробуйте ще раз."
+  },
+  "error_timeout": {
+    "message": "Час очікування вичерпано. Перевірте з’єднання і спробуйте ще раз."
+  },
+  "export_button": {
+    "message": "Експорт"
+  },
+  "export_chat": {
+    "message": "Чат"
+  },
+  "export_studio": {
+    "message": "Студія"
+  },
+  "export_all": {
+    "message": "Все"
+  },
+  "export_you": {
+    "message": "Ви"
+  },
+  "export_empty": {
+    "message": "Нічого експортувати: відкрийте чат або студію з вмістом."
+  },
+  "export_screenshot": {
+    "message": "Знімок екрана"
+  },
+  "export_print": {
+    "message": "друк"
+  },
+  "export_popupBlocked": {
+    "message": "Браузер заблокував вікно друку. Дозвольте спливаючі вікна для notebooklm.google.com."
+  }
+}

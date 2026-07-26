@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotebookLM Exporter</title>
+  <style>
+    /* ── THEME TOKENS ── */
+    :root, [data-theme="dark"] {
+      --bg: #1b1c1d;
+      --surface: #28292a;
+      --surface-2: #333438;
+      --line: rgba(255,255,255,0.08);
+      --line-strong: rgba(255,255,255,0.16);
+      --text: #e3e3e3;
+      --muted: #9aa0a6;
+      --accent: #a8c7fa;
+      --accent-strong: #c2d7fb;
+      --on-accent: #062e6f;
+      --chip-bg: transparent;
+      --chip-active-bg: #004a77;
+      --chip-active-text: #c2e7ff;
+      --tab-indicator: #a8c7fa;
+      --ring: rgba(168,199,250,0.4);
+      --success: #6dd58c;
+      --success-bg: rgba(109,213,140,0.12);
+      --danger: #f2b8b5;
+      --danger-bg: rgba(242,184,181,0.12);
+      --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 6px 20px rgba(0,0,0,0.35);
+      --menu-shadow: 0 4px 8px rgba(0,0,0,0.35), 0 12px 32px rgba(0,0,0,0.45);
+    }
+    [data-theme="light"] {
+      --bg: #f8fafd;
+      --surface: #ffffff;
+      --surface-2: #f0f4f9;
+      --line: rgba(0,0,0,0.08);
+      --line-strong: rgba(0,0,0,0.16);
+      --text: #1f1f1f;
+      --muted: #575b5f;
+      --accent: #0b57d0;
+      --accent-strong: #0842a0;
+      --on-accent: #ffffff;
+      --chip-bg: transparent;
+      --chip-active-bg: #c2e7ff;
+      --chip-active-text: #001d35;
+      --tab-indicator: #0b57d0;
+      --ring: rgba(11,87,208,0.30);
+      --success: #146c2e;
+      --success-bg: rgba(20,108,46,0.10);
+      --danger: #b3261e;
+      --danger-bg: rgba(179,38,30,0.08);
+      --shadow: 0 1px 2px rgba(60,64,67,0.3), 0 2px 6px rgba(60,64,67,0.15);
+      --menu-shadow: 0 2px 6px rgba(60,64,67,0.25), 0 8px 24px rgba(60,64,67,0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { background: var(--bg); }
+    body {
+      width: 372px;
+      min-height: 342px;
+      font-family: 'Google Sans', 'Google Sans Text', Roboto, 'Segoe UI', -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 10px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: visible;
+      position: relative;
+    }
+
+    /* ── TOP BAR: tabs + avatar ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .tabs { display: flex; gap: 4px; }
+    .tab {
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font: 600 13px/1 inherit;
+      font-family: inherit;
+      padding: 12px 12px 13px;
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      transition: color .15s, background .15s;
+    }
+    .tab:hover { color: var(--text); background: var(--surface-2); }
+    .tab:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ring); }
+    .tab.active { color: var(--text); }
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      left: 10px; right: 10px; bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--tab-indicator);
+    }
+
+    .avatar-btn {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font: 700 13px/1 inherit;
+      font-family: inherit;
+      color: #fff;
+      background: #7b1fa2;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: 6px;
+      transition: box-shadow .15s;
+    }
+    .avatar-btn:hover { box-shadow: 0 0 0 4px var(--surface-2); }
+    .avatar-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+    .avatar-btn img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .avatar-btn img.hidden, .acc-avatar.hidden { display: none; }
+
+    /* ── CONTENT ── */
+    .content { padding: 14px 16px 16px; }
+    .hidden { display: none !important; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* ── NOTEBOOK CHIPS ── */
+    .chips {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      margin: 0 -16px 14px;
+      padding: 2px 16px 4px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips .chip { flex-shrink: 0; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--chip-bg);
+      color: var(--text);
+      font: 500 13px/1.2 inherit;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+      white-space: nowrap;
+    }
+    .chip span.chip-text { overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+    .chip:hover { background: var(--surface-2); }
+    .chip:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+    .chip.active {
+      background: var(--chip-active-bg);
+      border-color: transparent;
+      color: var(--chip-active-text);
+      font-weight: 600;
+    }
+    .chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── PAGE TILE ── */
+    .page-tile {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .page-tile .tile-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .page-tile .tile-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
+    }
+    .page-tile .tile-domain {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .page-tile .tile-domain img { width: 14px; height: 14px; border-radius: 3px; display: none; }
+
+    /* ── PILL BUTTONS ── */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      font: 600 14px/1.2 inherit;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .15s, box-shadow .15s, opacity .15s;
+    }
+    .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-strong); box-shadow: 0 2px 8px var(--ring); }
+    .btn-tonal { background: var(--surface-2); color: var(--text); }
+    .btn-tonal:hover:not(:disabled) { background: var(--chip-active-bg); }
+    .btn .icon { width: 17px; height: 17px; }
+    .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .icon {
+      stroke: currentColor; stroke-width: 2; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ── STATUS ── */
+    .status {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      animation: rise .2s cubic-bezier(.2,.7,.3,1);
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .status.success { display: flex; background: var(--success-bg); color: var(--success); }
+    .status.error   { display: flex; background: var(--danger-bg);  color: var(--danger); }
+    .status.loading { display: flex; background: var(--surface-2);  color: var(--muted); }
+    .status .icon { width: 15px; height: 15px; }
+    .status .status-link {
+      margin-left: auto;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      background: none; border: none; font-family: inherit; font-size: 13px;
+    }
+    .status .status-link:hover { text-decoration: underline; }
+
+    .spinner {
+      width: 14px; height: 14px; flex-shrink: 0;
+      border: 2px solid var(--line-strong);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── TABS PANEL (browser tabs list) ── */
+    .filter-input, .modal input[type="text"], .nb-search {
+      width: 100%;
+      padding: 9px 13px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .filter-input:focus-visible, .modal input:focus-visible, .nb-search:focus-visible {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring);
+    }
+    .filter-input::placeholder, .nb-search::placeholder { color: var(--muted); }
+
+    .list-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 2px 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .list-toolbar label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+
+    input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .tab-list {
+      max-height: 236px;
+      overflow-y: auto;
+      border-radius: 12px;
+      background: var(--surface-2);
+      margin-bottom: 12px;
+    }
+    .tab-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+      transition: background .12s;
+    }
+    .tab-item:last-child { border-bottom: none; }
+    .tab-item:hover { background: var(--chip-active-bg); }
+    .tab-item img { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+    .tab-item-info { min-width: 0; flex: 1; }
+    .tab-item-title {
+      font-size: 12.5px; font-weight: 500;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .tab-item-url {
+      font-size: 11px; color: var(--muted);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .list-empty { padding: 22px; text-align: center; color: var(--muted); font-size: 12.5px; }
+
+    /* ── BULK PANEL ── */
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      padding: 11px 13px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 12.5px;
+      font-family: inherit;
+      margin-bottom: 6px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+    textarea::placeholder { color: var(--muted); }
+    .count-note { font-size: 12px; color: var(--muted); margin: 0 2px 10px; }
+
+    .progress {
+      display: none;
+      margin-bottom: 12px;
+    }
+    .progress.visible { display: block; }
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width .25s;
+    }
+    .progress-text { font-size: 11.5px; color: var(--muted); margin-top: 5px; text-align: center; }
+
+    /* ── ACCOUNT / SETTINGS MENU ── */
+    .menu {
+      position: fixed;
+      top: 50px;
+      right: 14px;
+      width: 252px;
+      max-height: calc(100vh - 62px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--menu-shadow);
+      z-index: 60;
+      padding: 5px;
+      animation: rise .16s cubic-bezier(.2,.7,.3,1);
+      scrollbar-width: thin;
+    }
+    .menu-divider { height: 1px; background: var(--line); margin: 3px 2px; }
+
+    /* current account row → opens dropdown */
+    .menu-acc {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 6px 8px;
+      background: none;
+      border: none;
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background .12s;
+    }
+    .menu-acc:hover { background: var(--surface-2); }
+    .menu-acc:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ring); }
+    .acc-avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .acc-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .acc-info { flex: 1; min-width: 0; line-height: 1.25; }
+    .acc-email {
+      display: block;
+      font-size: 12.5px; font-weight: 600;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .acc-hint { display: block; font-size: 11px; color: var(--muted); }
+    .menu-acc .chev {
+      width: 16px; height: 16px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform .18s;
+    }
+    .menu-acc.open .chev { transform: rotate(180deg); }
+
+    .acc-dropdown { padding: 2px 0 2px; }
+    .acc-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 5px 8px 5px 12px;
+      background: none;
+      border: none;
+      border-radius: 10px;
+      color: var(--text);
+      font: 400 12.5px/1.3 inherit;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background .12s;
+    }
+    .acc-option:hover { background: var(--surface-2); }
+    .acc-option .acc-avatar, .acc-option .acc-dot { width: 22px; height: 22px; font-size: 10px; }
+    .acc-option .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acc-option .check { color: var(--accent); width: 15px; height: 15px; visibility: hidden; flex-shrink: 0; }
+    .acc-option.selected .check { visibility: visible; }
+    .acc-option.selected { font-weight: 600; background: var(--surface-2); }
+
+    /* compact setting rows: label left, control right */
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      min-height: 34px;
+    }
+    .menu-row-label {
+      font-size: 12.5px;
+      color: var(--text);
+      min-width: 0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .menu-row.clickable { cursor: pointer; transition: background .12s; }
+    .menu-row.clickable:hover { background: var(--surface-2); }
+
+    /* segmented pills (theme / language) */
+    .seg {
+      display: flex;
+      gap: 0;
+      background: var(--surface-2);
+      border-radius: 999px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .seg button {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font: 500 11.5px/1 inherit;
+      font-family: inherit;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .12s, color .12s;
+    }
+    .seg button:hover { color: var(--text); }
+    .seg button.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      font-weight: 700;
+    }
+    .seg button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ring); }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 8px;
+      background: none;
+      border: none;
+      border-radius: 12px;
+      color: var(--accent);
+      font: 600 12.5px/1.3 inherit;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background .12s;
+    }
+    .menu-link:hover { background: var(--surface-2); }
+    .menu-link .icon { width: 15px; height: 15px; }
+
+    /* switch */
+    .switch {
+      position: relative;
+      width: 34px; height: 18px;
+      flex-shrink: 0;
+    }
+    .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+    /* track & thumb are painted above the input in DOM order — without
+       pointer-events:none they swallow clicks and the checkbox never
+       toggles when clicking directly on the switch */
+    .switch .track {
+      position: absolute; inset: 0;
+      border-radius: 999px;
+      background: var(--line-strong);
+      transition: background .15s;
+      pointer-events: none;
+    }
+    .switch .thumb {
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 1px 2px rgba(0,0,0,.35);
+      transition: transform .15s;
+      pointer-events: none;
+    }
+    .switch input:checked + .track { background: var(--accent); }
+    .switch input:checked ~ .thumb { transform: translateX(16px); }
+    .switch input:focus-visible + .track { box-shadow: 0 0 0 3px var(--ring); }
+
+
+    /* ── NOTEBOOK PICKER SHEET ── */
+    .sheet-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 80;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet {
+      width: 100%;
+      max-height: 420px;
+      background: var(--surface);
+      border-radius: 18px 18px 0 0;
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      animation: slideup .2s cubic-bezier(.2,.7,.3,1);
+      box-shadow: var(--menu-shadow);
+    }
+    @keyframes slideup { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+    .sheet-title {
+      font-size: 14px; font-weight: 600;
+      margin: 0 2px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sheet-close {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sheet-close:hover { background: var(--surface-2); color: var(--text); }
+    .nb-list {
+      overflow-y: auto;
+      margin-top: 10px;
+      border-radius: 12px;
+      flex: 1;
+      min-height: 60px;
+    }
+    .nb-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      background: none;
+      border: none;
+      border-radius: 10px;
+      color: var(--text);
+      font: 400 13px/1.3 inherit;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background .12s;
+    }
+    .nb-item:hover { background: var(--surface-2); }
+    .nb-item .nb-emoji { font-size: 16px; width: 22px; text-align: center; flex-shrink: 0; }
+    .nb-item .nb-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+    .nb-item .nb-count { color: var(--muted); font-size: 11.5px; flex-shrink: 0; }
+    .nb-item.selected { background: var(--chip-active-bg); }
+    .nb-item.selected .nb-name { color: var(--chip-active-text); font-weight: 600; }
+    .nb-item.create-row { color: var(--accent); font-weight: 600; }
+    .nb-item.create-row .icon { width: 16px; height: 16px; }
+
+    /* ── MODAL (create notebook) ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 22px;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      box-shadow: var(--menu-shadow);
+      animation: rise .18s cubic-bezier(.2,.7,.3,1);
+    }
+    .modal h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+    .modal input[type="text"] { border-radius: 12px; margin-bottom: 14px; }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-actions .btn { padding: 10px 14px; font-size: 13px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-panel="page" role="tab" data-i18n="popup_pageTab">Сторінка</button>
+        <button class="tab" data-panel="tabs" role="tab" data-i18n="popup_tabsTab">Вкладки</button>
+        <button class="tab" data-panel="bulk" role="tab" data-i18n="popup_bulkTab">Масово</button>
+      </div>
+      <button id="avatar-btn" class="avatar-btn" data-i18n-title="popup_accountMenu" title="Акаунт і налаштування"><img id="avatar-img" class="hidden" alt=""><span id="avatar-initial">?</span></button>
+    </div>
+
+    <!-- ACCOUNT / SETTINGS MENU -->
+    <div id="menu" class="menu hidden">
+      <button class="menu-acc" id="acc-current">
+        <img class="acc-avatar hidden" id="acc-current-avatar" alt="">
+        <span class="acc-dot" id="acc-current-dot">?</span>
+        <span class="acc-info">
+          <span class="acc-email" id="acc-current-email">…</span>
+          <span class="acc-hint" data-i18n="popup_switchAccount">Змінити акаунт</span>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div id="acc-dropdown" class="acc-dropdown hidden"></div>
+
+      <div class="menu-divider"></div>
+
+      <div class="menu-row">
+        <span class="menu-row-label" data-i18n="settings_theme">Тема</span>
+        <div class="seg" id="theme-seg">
+          <button data-val="dark" data-i18n="settings_dark">Темна</button>
+          <button data-val="light" data-i18n="settings_light">Світла</button>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <span class="menu-row-label" data-i18n="settings_language">Мова</span>
+        <div class="seg" id="lang-seg"></div>
+      </div>
+
+      <div class="menu-divider"></div>
+
+      <div class="menu-row clickable" id="auto-open-row">
+        <span class="menu-row-label" data-i18n="settings_autoOpenShort">Відкривати нотатник</span>
+        <span class="switch">
+          <input type="checkbox" id="auto-open-switch">
+          <span class="track"></span>
+          <span class="thumb"></span>
+        </span>
+      </div>
+
+      <div class="menu-row clickable" id="bulk-delete-row">
+        <span class="menu-row-label" data-i18n="settings_enableBulkDeleteShort">Масове видалення</span>
+        <span class="switch">
+          <input type="checkbox" id="bulk-delete-switch">
+          <span class="track"></span>
+          <span class="thumb"></span>
+        </span>
+      </div>
+
+      <div class="menu-divider"></div>
+
+      <button class="menu-link" id="open-nlm-item">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        <span data-i18n="settings_openNotebookLM">Відкрити NotebookLM</span>
+      </button>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <div id="status" class="status"></div>
+
+      <!-- Notebook destination (shared by all panels) -->
+      <div class="section-label" data-i18n="popup_whereToAdd">Куди додати</div>
+      <div id="notebook-chips" class="chips">
+        <button class="chip" disabled><span class="chip-text" data-i18n="popup_loadingNotebooks">Завантаження…</span></button>
+      </div>
+
+      <!-- ── PANEL: current page ── -->
+      <div id="panel-page">
+        <div class="page-tile">
+          <div class="tile-label" id="page-kind" data-i18n="popup_currentPage">Поточна сторінка</div>
+          <div class="tile-title" id="page-title" data-i18n="popup_loading">Завантаження…</div>
+          <div class="tile-domain">
+            <img id="page-favicon" alt="">
+            <span id="page-domain"></span>
+          </div>
+        </div>
+        <button id="add-btn" class="btn btn-primary" disabled>
+          <span id="add-btn-text" data-i18n="popup_addToNotebook">Додати до нотатника</span>
+        </button>
+      </div>
+
+      <!-- ── PANEL: browser tabs ── -->
+      <div id="panel-tabs" class="hidden">
+        <input type="text" id="tabs-filter" class="filter-input" data-i18n-placeholder="bulk_filterTabs" placeholder="Фільтрувати вкладки…">
+        <div class="list-toolbar">
+          <label><input type="checkbox" id="select-all-tabs"><span data-i18n="bulk_selectAll">Вибрати всі</span></label>
+          <span id="tabs-count">0</span>
+        </div>
+        <div id="tabs-container" class="tab-list">
+          <div class="list-empty" data-i18n="bulk_loadingTabs">Завантаження вкладок…</div>
+        </div>
+        <button id="import-tabs-btn" class="btn btn-primary" disabled>
+          <span data-i18n="bulk_importTabs">Імпортувати вибрані вкладки</span>
+        </button>
+      </div>
+
+      <!-- ── PANEL: bulk links ── -->
+      <div id="panel-bulk" class="hidden">
+        <textarea id="links-input" data-i18n-placeholder="bulk_pasteLinksPlaceholder" placeholder="https://example.com/page1&#10;https://youtube.com/watch?v=…"></textarea>
+        <div class="count-note" id="link-count">0</div>
+        <div id="progress" class="progress">
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <div id="progress-text" class="progress-text"></div>
+        </div>
+        <button id="import-links-btn" class="btn btn-primary" disabled>
+          <span data-i18n="bulk_importLinks">Імпортувати посилання</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTEBOOK PICKER SHEET -->
+  <div id="nb-sheet" class="sheet-overlay hidden">
+    <div class="sheet">
+      <div class="sheet-title">
+        <span data-i18n="popup_selectNotebook">Виберіть нотатник</span>
+        <button class="sheet-close" id="nb-sheet-close" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" style="width:15px;height:15px"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <input type="text" id="nb-search" class="nb-search" data-i18n-placeholder="popup_searchNotebooks" placeholder="Пошук нотатників…">
+      <div id="nb-list" class="nb-list"></div>
+    </div>
+  </div>
+
+  <!-- CREATE NOTEBOOK MODAL -->
+  <div id="new-notebook-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 data-i18n="popup_createNotebook">Створити новий нотатник</h2>
+      <input type="text" id="new-notebook-name" data-i18n-placeholder="popup_notebookName" placeholder="Назва нотатника">
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-tonal" data-i18n="popup_cancel">Скасувати</button>
+        <button id="modal-create" class="btn btn-primary" data-i18n="popup_create">Створити</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/common.js"></script>
+  <script src="../lib/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

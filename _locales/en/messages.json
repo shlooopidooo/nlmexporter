@@ -1,0 +1,369 @@
+{
+  "brand_name": {
+    "message": "NotebookLM Exporter",
+    "description": "Brand name"
+  },
+  "extName": {
+    "message": "NotebookLM Exporter",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "NotebookLM companion for fast capture, bulk import, and YouTube playlists.",
+    "description": "Extension description"
+  },
+  "popup_currentPage": {
+    "message": "Current page:",
+    "description": "Current page label"
+  },
+  "popup_selectNotebook": {
+    "message": "Add to notebook:",
+    "description": "Notebook selection label"
+  },
+  "popup_addToNotebook": {
+    "message": "Add to Notebook",
+    "description": "Add button text"
+  },
+  "popup_createNotebook": {
+    "message": "Create New Notebook",
+    "description": "Create notebook button"
+  },
+  "popup_loading": {
+    "message": "Loading...",
+    "description": "Loading state"
+  },
+  "popup_loadingNotebooks": {
+    "message": "Loading notebooks...",
+    "description": "Loading notebooks"
+  },
+  "popup_success": {
+    "message": "Added successfully!",
+    "description": "Success message"
+  },
+  "popup_error": {
+    "message": "Failed to add. Please try again.",
+    "description": "Error message"
+  },
+  "popup_loginRequired": {
+    "message": "Please login to NotebookLM first",
+    "description": "Login required message"
+  },
+  "popup_noNotebooks": {
+    "message": "No notebooks found",
+    "description": "No notebooks message"
+  },
+  "popup_openNotebook": {
+    "message": "Open Notebook",
+    "description": "Open notebook button"
+  },
+  "popup_cancel": {
+    "message": "Cancel",
+    "description": "Cancel button"
+  },
+  "popup_notebookName": {
+    "message": "Notebook name",
+    "description": "Notebook name placeholder"
+  },
+  "popup_extractingVideos": {
+    "message": "Extracting videos from",
+    "description": "Extracting videos message"
+  },
+  "popup_addingVideos": {
+    "message": "Adding videos to notebook...",
+    "description": "Adding videos message"
+  },
+  "popup_noVideosFound": {
+    "message": "No videos found. Try scrolling down to load more videos, then try again.",
+    "description": "No videos found message"
+  },
+  "popup_videosAdded": {
+    "message": "videos added!",
+    "description": "Videos added message"
+  },
+  "popup_addedTo": {
+    "message": "Added to",
+    "description": "Added to prefix"
+  },
+  "popup_playlist": {
+    "message": "Playlist",
+    "description": "Playlist label"
+  },
+  "popup_clickToAddAll": {
+    "message": "Click to add all videos",
+    "description": "Click to add all hint"
+  },
+  "popup_channel": {
+    "message": "Channel",
+    "description": "Channel label"
+  },
+  "bulk_title": {
+    "message": "Bulk Import",
+    "description": "Bulk import page title"
+  },
+  "bulk_description": {
+    "message": "Import multiple links and tabs into NotebookLM in seconds",
+    "description": "Bulk import description"
+  },
+  "bulk_linksTab": {
+    "message": "Links",
+    "description": "Links tab"
+  },
+  "bulk_tabsTab": {
+    "message": "Browser Tabs",
+    "description": "Browser tabs tab"
+  },
+  "bulk_settingsTab": {
+    "message": "Settings",
+    "description": "Settings tab"
+  },
+  "bulk_selectNotebook": {
+    "message": "Select Notebook",
+    "description": "Notebook selection title"
+  },
+  "bulk_pasteLinks": {
+    "message": "Paste Links",
+    "description": "Paste links section title"
+  },
+  "bulk_enterUrls": {
+    "message": "Enter URLs (one per line):",
+    "description": "URL input label"
+  },
+  "bulk_importLinks": {
+    "message": "Import Links",
+    "description": "Import links button"
+  },
+  "bulk_selectTabs": {
+    "message": "Select Browser Tabs",
+    "description": "Select tabs section title"
+  },
+  "bulk_selectAll": {
+    "message": "Select All",
+    "description": "Select all checkbox"
+  },
+  "bulk_importTabs": {
+    "message": "Import Selected Tabs",
+    "description": "Import tabs button"
+  },
+  "bulk_openNotebook": {
+    "message": "Open notebook",
+    "description": "Open notebook link"
+  },
+  "bulk_createNewNotebook": {
+    "message": "Create New Notebook",
+    "description": "Create new notebook button"
+  },
+  "bulk_loadingTabs": {
+    "message": "Loading tabs...",
+    "description": "Loading tabs message"
+  },
+  "bulk_noTabs": {
+    "message": "No tabs found",
+    "description": "No tabs message"
+  },
+  "bulk_failedToLoad": {
+    "message": "Failed to load tabs",
+    "description": "Failed to load tabs message"
+  },
+  "settings_title": {
+    "message": "Settings",
+    "description": "Settings title"
+  },
+  "settings_language": {
+    "message": "Language:",
+    "description": "Language setting label"
+  },
+  "settings_languageHint": {
+    "message": "Select interface language",
+    "description": "Language setting hint"
+  },
+  "settings_account": {
+    "message": "Google Account:",
+    "description": "Account setting label"
+  },
+  "settings_accountHint": {
+    "message": "Select which Google account to use for NotebookLM",
+    "description": "Account setting hint"
+  },
+  "settings_autoOpen": {
+    "message": "Auto-open notebook after adding sources",
+    "description": "Auto-open setting"
+  },
+  "settings_youtube": {
+    "message": "YouTube Settings",
+    "description": "YouTube settings title"
+  },
+  "settings_youtubeHint": {
+    "message": "For YouTube playlists and channels, use the buttons that appear directly on YouTube pages. The extension will automatically extract video URLs using YouTube's InnerTube API.",
+    "description": "YouTube settings hint"
+  },
+  "settings_about": {
+    "message": "About",
+    "description": "About section title"
+  },
+  "settings_aboutText": {
+    "message": "NotebookLM Exporter helps you import YouTube videos, web pages, and more into NotebookLM.",
+    "description": "About text"
+  },
+  "settings_openNotebookLM": {
+    "message": "Open NotebookLM",
+    "description": "Open NotebookLM button"
+  },
+  "settings_accountChanged": {
+    "message": "Account changed. Notebooks reloaded.",
+    "description": "Account changed message"
+  },
+  "common_sources": {
+    "message": "sources",
+    "description": "Sources label"
+  },
+  "common_links": {
+    "message": "links",
+    "description": "Links plural"
+  },
+  "common_tabs": {
+    "message": "tabs",
+    "description": "Tabs plural"
+  },
+  "settings_enableBulkDelete": {
+    "message": "Enable bulk delete button in NotebookLM",
+    "description": "Bulk delete setting label"
+  },
+  "settings_bulkDeleteHint": {
+    "message": "Shows a delete button when you select multiple sources in NotebookLM",
+    "description": "Bulk delete setting hint"
+  },
+  "content_deleteSelected": {
+    "message": "Delete selected"
+  },
+  "content_deleteCount": {
+    "message": "Delete ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "content_confirmDelete": {
+    "message": "Delete $COUNT$ source(s)? This action cannot be undone.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "content_deleting": {
+    "message": "Deleting..."
+  },
+  "content_reloadPage": {
+    "message": "The extension was updated. Please reload the page (F5)."
+  },
+  "content_noResponse": {
+    "message": "No response from the extension. Please reload the page (F5)."
+  },
+  "content_partialDelete": {
+    "message": "Deleted: $OK$, failed: $FAIL$. Reload the page to see the current state.",
+    "placeholders": {
+      "ok": {
+        "content": "$1"
+      },
+      "fail": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_create": {
+    "message": "Create"
+  },
+  "bulk_filterTabs": {
+    "message": "Filter tabs..."
+  },
+  "popup_pageTab": {
+    "message": "Page"
+  },
+  "popup_tabsTab": {
+    "message": "Tabs"
+  },
+  "popup_bulkTab": {
+    "message": "Bulk"
+  },
+  "popup_whereToAdd": {
+    "message": "Where to add"
+  },
+  "popup_addTo": {
+    "message": "Add to"
+  },
+  "popup_allNotebooks": {
+    "message": "All"
+  },
+  "popup_newNotebook": {
+    "message": "New"
+  },
+  "popup_searchNotebooks": {
+    "message": "Search notebooks…"
+  },
+  "popup_accountMenu": {
+    "message": "Account & settings"
+  },
+  "popup_video": {
+    "message": "Video"
+  },
+  "popup_adding": {
+    "message": "Adding…"
+  },
+  "bulk_pasteLinksPlaceholder": {
+    "message": "Paste links — one per line"
+  },
+  "popup_switchAccount": {
+    "message": "Switch account"
+  },
+  "settings_theme": {
+    "message": "Theme"
+  },
+  "settings_dark": {
+    "message": "Dark"
+  },
+  "settings_light": {
+    "message": "Light"
+  },
+  "settings_autoOpenShort": {
+    "message": "Auto-open notebook"
+  },
+  "settings_enableBulkDeleteShort": {
+    "message": "Bulk delete"
+  },
+  "error_createFailed": {
+    "message": "Failed to create notebook. If this is a new account, open NotebookLM once, accept the terms, and try again."
+  },
+  "error_network": {
+    "message": "Connection error with NotebookLM. Please try again."
+  },
+  "error_timeout": {
+    "message": "Request timed out. Check your connection and try again."
+  },
+  "export_button": {
+    "message": "Export"
+  },
+  "export_chat": {
+    "message": "Chat"
+  },
+  "export_studio": {
+    "message": "Studio"
+  },
+  "export_all": {
+    "message": "All"
+  },
+  "export_you": {
+    "message": "You"
+  },
+  "export_empty": {
+    "message": "Nothing to export: open a chat or studio with content."
+  },
+  "export_screenshot": {
+    "message": "Screenshot"
+  },
+  "export_print": {
+    "message": "print"
+  },
+  "export_popupBlocked": {
+    "message": "The browser blocked the print window. Allow pop-ups for notebooklm.google.com."
+  }
+}

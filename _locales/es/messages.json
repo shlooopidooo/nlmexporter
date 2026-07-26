@@ -1,0 +1,369 @@
+{
+  "brand_name": {
+    "message": "NotebookLM Exporter",
+    "description": "Brand name"
+  },
+  "extName": {
+    "message": "NotebookLM Exporter",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Complemento para NotebookLM: captura rápida, importación masiva y listas de reproducción de YouTube.",
+    "description": "Extension description"
+  },
+  "popup_currentPage": {
+    "message": "Página actual:",
+    "description": "Current page label"
+  },
+  "popup_selectNotebook": {
+    "message": "Añadir al cuaderno:",
+    "description": "Notebook selection label"
+  },
+  "popup_addToNotebook": {
+    "message": "Añadir al cuaderno",
+    "description": "Add button text"
+  },
+  "popup_createNotebook": {
+    "message": "Crear nuevo cuaderno",
+    "description": "Create notebook button"
+  },
+  "popup_loading": {
+    "message": "Cargando...",
+    "description": "Loading state"
+  },
+  "popup_loadingNotebooks": {
+    "message": "Cargando cuadernos...",
+    "description": "Loading notebooks"
+  },
+  "popup_success": {
+    "message": "¡Añadido correctamente!",
+    "description": "Success message"
+  },
+  "popup_error": {
+    "message": "No se pudo añadir. Inténtalo de nuevo.",
+    "description": "Error message"
+  },
+  "popup_loginRequired": {
+    "message": "Primero inicia sesión en NotebookLM",
+    "description": "Login required message"
+  },
+  "popup_noNotebooks": {
+    "message": "No se encontraron cuadernos",
+    "description": "No notebooks message"
+  },
+  "popup_openNotebook": {
+    "message": "Abrir cuaderno",
+    "description": "Open notebook button"
+  },
+  "popup_cancel": {
+    "message": "Cancelar",
+    "description": "Cancel button"
+  },
+  "popup_notebookName": {
+    "message": "Nombre del cuaderno",
+    "description": "Notebook name placeholder"
+  },
+  "popup_extractingVideos": {
+    "message": "Extrayendo vídeos de",
+    "description": "Extracting videos message"
+  },
+  "popup_addingVideos": {
+    "message": "Añadiendo vídeos al cuaderno...",
+    "description": "Adding videos message"
+  },
+  "popup_noVideosFound": {
+    "message": "No se encontraron vídeos. Desplázate hacia abajo para cargar más vídeos e inténtalo de nuevo.",
+    "description": "No videos found message"
+  },
+  "popup_videosAdded": {
+    "message": "vídeos añadidos",
+    "description": "Videos added message"
+  },
+  "popup_addedTo": {
+    "message": "Añadido a",
+    "description": "Added to prefix"
+  },
+  "popup_playlist": {
+    "message": "Lista de reproducción",
+    "description": "Playlist label"
+  },
+  "popup_clickToAddAll": {
+    "message": "Haz clic para añadir todos los vídeos",
+    "description": "Click to add all hint"
+  },
+  "popup_channel": {
+    "message": "Canal",
+    "description": "Channel label"
+  },
+  "bulk_title": {
+    "message": "Importación masiva",
+    "description": "Bulk import page title"
+  },
+  "bulk_description": {
+    "message": "Importa varios enlaces y pestañas a NotebookLM en segundos",
+    "description": "Bulk import description"
+  },
+  "bulk_linksTab": {
+    "message": "Enlaces",
+    "description": "Links tab"
+  },
+  "bulk_tabsTab": {
+    "message": "Pestañas del navegador",
+    "description": "Browser tabs tab"
+  },
+  "bulk_settingsTab": {
+    "message": "Ajustes",
+    "description": "Settings tab"
+  },
+  "bulk_selectNotebook": {
+    "message": "Seleccionar cuaderno",
+    "description": "Notebook selection title"
+  },
+  "bulk_pasteLinks": {
+    "message": "Pegar enlaces",
+    "description": "Paste links section title"
+  },
+  "bulk_enterUrls": {
+    "message": "Introduce las URL (una por línea):",
+    "description": "URL input label"
+  },
+  "bulk_importLinks": {
+    "message": "Importar enlaces",
+    "description": "Import links button"
+  },
+  "bulk_selectTabs": {
+    "message": "Seleccionar pestañas del navegador",
+    "description": "Select tabs section title"
+  },
+  "bulk_selectAll": {
+    "message": "Seleccionar todo",
+    "description": "Select all checkbox"
+  },
+  "bulk_importTabs": {
+    "message": "Importar pestañas seleccionadas",
+    "description": "Import tabs button"
+  },
+  "bulk_openNotebook": {
+    "message": "Abrir cuaderno",
+    "description": "Open notebook link"
+  },
+  "bulk_createNewNotebook": {
+    "message": "Crear nuevo cuaderno",
+    "description": "Create new notebook button"
+  },
+  "bulk_loadingTabs": {
+    "message": "Cargando pestañas...",
+    "description": "Loading tabs message"
+  },
+  "bulk_noTabs": {
+    "message": "No se encontraron pestañas",
+    "description": "No tabs message"
+  },
+  "bulk_failedToLoad": {
+    "message": "No se pudieron cargar las pestañas",
+    "description": "Failed to load tabs message"
+  },
+  "settings_title": {
+    "message": "Ajustes",
+    "description": "Settings title"
+  },
+  "settings_language": {
+    "message": "Idioma:",
+    "description": "Language setting label"
+  },
+  "settings_languageHint": {
+    "message": "Selecciona el idioma de la interfaz",
+    "description": "Language setting hint"
+  },
+  "settings_account": {
+    "message": "Cuenta de Google:",
+    "description": "Account setting label"
+  },
+  "settings_accountHint": {
+    "message": "Selecciona qué cuenta de Google usar para NotebookLM",
+    "description": "Account setting hint"
+  },
+  "settings_autoOpen": {
+    "message": "Abrir el cuaderno automáticamente tras añadir fuentes",
+    "description": "Auto-open setting"
+  },
+  "settings_youtube": {
+    "message": "Ajustes de YouTube",
+    "description": "YouTube settings title"
+  },
+  "settings_youtubeHint": {
+    "message": "Para listas de reproducción y canales de YouTube, usa los botones que aparecen directamente en las páginas de YouTube. La extensión extraerá automáticamente las URL de los vídeos mediante la API InnerTube de YouTube.",
+    "description": "YouTube settings hint"
+  },
+  "settings_about": {
+    "message": "Acerca de",
+    "description": "About section title"
+  },
+  "settings_aboutText": {
+    "message": "NotebookLM Exporter te ayuda a importar vídeos de YouTube, páginas web y más a NotebookLM.",
+    "description": "About text"
+  },
+  "settings_openNotebookLM": {
+    "message": "Abrir NotebookLM",
+    "description": "Open NotebookLM button"
+  },
+  "settings_accountChanged": {
+    "message": "Cuenta cambiada. Cuadernos recargados.",
+    "description": "Account changed message"
+  },
+  "common_sources": {
+    "message": "fuentes",
+    "description": "Sources label"
+  },
+  "common_links": {
+    "message": "enlaces",
+    "description": "Links plural"
+  },
+  "common_tabs": {
+    "message": "pestañas",
+    "description": "Tabs plural"
+  },
+  "settings_enableBulkDelete": {
+    "message": "Activar el botón de eliminación masiva en NotebookLM",
+    "description": "Bulk delete setting label"
+  },
+  "settings_bulkDeleteHint": {
+    "message": "Muestra un botón de eliminar cuando seleccionas varias fuentes en NotebookLM",
+    "description": "Bulk delete setting hint"
+  },
+  "content_deleteSelected": {
+    "message": "Eliminar seleccionado"
+  },
+  "content_deleteCount": {
+    "message": "Eliminar ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "content_confirmDelete": {
+    "message": "¿Eliminar $COUNT$ fuente(s)? Esta acción no se puede deshacer.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "content_deleting": {
+    "message": "Eliminando..."
+  },
+  "content_reloadPage": {
+    "message": "La extensión se ha actualizado. Recarga la página (F5)."
+  },
+  "content_noResponse": {
+    "message": "No hay respuesta de la extensión. Recarga la página (F5)."
+  },
+  "content_partialDelete": {
+    "message": "Eliminadas: $OK$, fallidas: $FAIL$. Recarga la página para ver el estado actual.",
+    "placeholders": {
+      "ok": {
+        "content": "$1"
+      },
+      "fail": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_create": {
+    "message": "Crear"
+  },
+  "bulk_filterTabs": {
+    "message": "Filtrar pestañas..."
+  },
+  "popup_pageTab": {
+    "message": "Página"
+  },
+  "popup_tabsTab": {
+    "message": "Pestañas"
+  },
+  "popup_bulkTab": {
+    "message": "Masivo"
+  },
+  "popup_whereToAdd": {
+    "message": "Dónde añadir"
+  },
+  "popup_addTo": {
+    "message": "Añadir a"
+  },
+  "popup_allNotebooks": {
+    "message": "Todos"
+  },
+  "popup_newNotebook": {
+    "message": "Nuevo"
+  },
+  "popup_searchNotebooks": {
+    "message": "Buscar cuadernos…"
+  },
+  "popup_accountMenu": {
+    "message": "Cuenta y ajustes"
+  },
+  "popup_video": {
+    "message": "Vídeo"
+  },
+  "popup_adding": {
+    "message": "Añadiendo…"
+  },
+  "bulk_pasteLinksPlaceholder": {
+    "message": "Pega enlaces — uno por línea"
+  },
+  "popup_switchAccount": {
+    "message": "Cambiar de cuenta"
+  },
+  "settings_theme": {
+    "message": "Tema"
+  },
+  "settings_dark": {
+    "message": "Oscuro"
+  },
+  "settings_light": {
+    "message": "Claro"
+  },
+  "settings_autoOpenShort": {
+    "message": "Abrir cuaderno al añadir"
+  },
+  "settings_enableBulkDeleteShort": {
+    "message": "Borrado masivo"
+  },
+  "error_createFailed": {
+    "message": "No se pudo crear el cuaderno. Si la cuenta es nueva, abre NotebookLM una vez, acepta los términos e inténtalo de nuevo."
+  },
+  "error_network": {
+    "message": "Error de conexión con NotebookLM. Inténtalo de nuevo."
+  },
+  "error_timeout": {
+    "message": "Tiempo de espera agotado. Comprueba tu conexión e inténtalo de nuevo."
+  },
+  "export_button": {
+    "message": "Exportar"
+  },
+  "export_chat": {
+    "message": "Chat"
+  },
+  "export_studio": {
+    "message": "Estudio"
+  },
+  "export_all": {
+    "message": "Todo"
+  },
+  "export_you": {
+    "message": "Tú"
+  },
+  "export_empty": {
+    "message": "Nada que exportar: abre un chat o estudio con contenido."
+  },
+  "export_screenshot": {
+    "message": "Captura de pantalla"
+  },
+  "export_print": {
+    "message": "imprimir"
+  },
+  "export_popupBlocked": {
+    "message": "El navegador bloqueó la ventana de impresión. Permite ventanas emergentes para notebooklm.google.com."
+  }
+}

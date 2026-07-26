@@ -1,0 +1,32 @@
+{
+  "name": "nlmexporter",
+  "version": "2.0.0",
+  "description": "Firefox companion for Google NotebookLM: one-click capture, bulk import, YouTube playlists, and export to PDF, Markdown, DOCX, HTML, JSON or TXT.",
+  "private": true,
+  "license": "MIT",
+  "author": "shlooopidooo",
+  "homepage": "https://github.com/shlooopidooo/nlmexporter#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shlooopidooo/nlmexporter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shlooopidooo/nlmexporter/issues"
+  },
+  "keywords": [
+    "firefox",
+    "webextension",
+    "notebooklm",
+    "export",
+    "bulk-import",
+    "youtube"
+  ],
+  "scripts": {
+    "lint": "web-ext lint",
+    "start": "web-ext run",
+    "build": "web-ext build --overwrite-dest"
+  },
+  "devDependencies": {
+    "web-ext": "^10.5.0"
+  }
+}

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+web-ext-artifacts/
+*.zip
+*.xpi
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+*.log
